@@ -322,8 +322,7 @@ footer{padding:18px 0 96px;border-top:1px solid var(--line)}
 
 <footer>
   <div class="wrap foot">
-    <span>Lisbon<span class="a">a</span>piedi · Tour a piedi in italiano con Matteo · <a href="https://www.instagram.com/lisbonapiedi/" target="_blank" rel="noopener">@lisbonapiedi</a></span>
-    <a class="wa" id="phone" href="https://wa.me/351912655852">+351 912 655 852</a>
+    <span>Lisbon<span class="a">a</span>piedi · Tour a piedi in italiano con Matteo</span>
   </div>
 </footer>
 
@@ -417,7 +416,7 @@ const TOURS = [
 const wa = (text) => "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(text);
 const msg = (tour) => "Ciao! Vorrei prenotare un tour.\nTour: " + (tour || "") + "\nGiorno e orario:\nE-mail:\nNumero di partecipanti:\nEtà degli eventuali minori:";
 document.querySelectorAll(".wa").forEach(a => { a.href = wa(msg()); a.target = "_blank"; a.rel = "noopener"; });
-document.getElementById("phone").textContent = PHONE_LABEL;
+
 
 const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const chev = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
