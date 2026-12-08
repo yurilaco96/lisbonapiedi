@@ -86,8 +86,10 @@ footer{border-top:1px solid var(--line);padding:18px 0 30px;font-size:14px;color
 <footer><div class="wrap">Lisbon<span class="a">a</span>piedi · Tour a piedi in italiano con Matteo</div></footer>
 
 <script>
+/* la cifratura funziona solo su https: se si arriva da http, passa a https */
+if (location.protocol==="http:" && !/^(localhost|127\.)/.test(location.hostname)) location.replace("https://"+location.host+location.pathname+location.search);
 /* contenuto cifrato (AES-GCM, chiave derivata dalla parola chiave con PBKDF2) */
-const ENC = {"salt": "BFfJUvoPSo5oUR84qXcIXw==", "iv": "zpEux5jWq7VjidU0", "iter": 250000, "data": "B8j2/S4Feemdt3tkTjsrutHhj/GqIyR9Kbrf4b3G5DKYJxaBIvotxM+sq4r3lVtWgoFBFx80lFmGn7Zw4c/LWUKrAihWbOU5ThmzbKiLeyBXM7BPvGZ4raElm90hAWIZ8Lv3JCyOC2t3Tfb5ZYf2irxbPztA9uKEp9CFuyFnNgKYeqBDVxiObIQXBEm/5nPnamSwv0qJna0aZViIKJF8r6yr/uXmNLRv/WfE82J6Fawh3m2wuL0uvgS3uMTVePSMSEYQF6BEMlujuSBZLDrL3a95s0tDOYw+2k9AR3X/wHK8Qib9deBzHOR7bkm4Q/AElJHQhODK+X//1PfdQCmJEEy+VHzq3zqYwwY7smoRwFRijXDVtpjOHqsEfU7rO8xFDgpbfnMYxRmzcQA5fCxPbzntDAVewfu/AL0NBh8iH5xyrE4y4dX0SXw/QwWJXBVB5m1qOs303DXysgd085A2iG6ny5Yhzf7zzczBy6yt5xln20t36nyTefkV0wABBdL5BpVrvrawRbxrStaT38/nj4EXqu91Y2b9dpoGq7dYaNc50R0ITnNCtLbFWAaJ3pokGMhXeiH6zCGcY9d5Z9bmefYKcCE/JVTE9pIF4F374venamgrUxstjwnwmT3zgs28DeRrzWtIxPAi6YyBS0Jz5M5ZG68kdZ1kReh11/XV8l5egksYehHgWVy2"};
+const ENC = {"salt": "ipQO7N24NygKFG0FA4jfaQ==", "iv": "VtT+oD7nBeyjxc4E", "iter": 250000, "data": "o3eydwm+Mx2ZxjvMFoahF2qQSju5Dj/Vbx+vnlEC1J20S49WVYLyUwrg5uftlaSECdV0FhBxseqCpyBwChttrn6+0PGj5W0t4anwRjUgfeGqHF90S20/DzP3Yh09QmOlnME/SxvO0vhZCyVUuTCbxpJwNjwHdtl4y6xCfYx7aadRKPqVyi2EQRqDiXptjk9lDEo3gHm7gunhwA6bgYg0qbhnMjOO3FJ4AlWh4mVvMI5D+CQZrOljrVo9wohmALmS8A55EGZHowRB9YSJP8KDiVT95Vkwzxk0o0eDO1elHtPUNfQBMubSFVUApGlS/kP+c0/iyzV8Waq4twdGihVUe9g9gZpLd0yf6llL7Svbw5CnmSFZasnWN/I7r7pY99p+sztG8QRLHw8Qyjblihc/f10B/WdPY4yeMS9fNQIZiJp+wbLCqoMrzyfphU3NURYdYSreEEARgwL3EwF2MDQClUb/nmP2ZRGAdZjCGMWC1Liy+SfEU3jMwmlbxblraSvEsm0sqT35atsQjmqfswK1S5sa9mm+FqqMIqyK6+S3QGkJAJZv/uRBZus9LuROrjxoleBFFXdwR3tMXCCME/ijJDQnDEET8kSGka+gc1xz617PuMTNK+ciSOT9GnIXnTQnmKuqx0QM2aQLhjDd9uqfuLhiiUJRKUWJFa83XOE0cyo7DaqI+dguE1gZ"};
 
 /* azulejos del cancello: due disegni alternati */
 const T1='<svg viewBox="0 0 40 40"><rect width="40" height="40" fill="#fff"/><path d="M20 3 37 20 20 37 3 20Z" fill="none" stroke="#2C5D95" stroke-width="2.4"/><circle cx="20" cy="20" r="6" fill="#2C5D95"/><circle cx="20" cy="20" r="2.4" fill="#fff"/><path d="M0 0q8 8 0 16M40 0q-8 8 0 16M0 40q8-8 0-16M40 40q-8-8 0-16" fill="none" stroke="#13294B" stroke-width="1.6"/></svg>';
@@ -108,7 +110,8 @@ function show(html){
 }
 document.getElementById("form").addEventListener("submit",async e=>{
   e.preventDefault();
-  const pw=document.getElementById("pw").value.trim().toLowerCase(), msg=document.getElementById("msg");
+  const pw=document.getElementById("pw").value.toLowerCase().normalize("NFD").replace(/[^a-z]/g,""), msg=document.getElementById("msg");
+  if(!(window.crypto&&crypto.subtle)){msg.textContent="Apri la pagina da https://lisbonapiedi.com/consigli e riprova.";return;}
   try{
     const html=await decrypt(pw);
     msg.textContent="Bem-vindo!";
