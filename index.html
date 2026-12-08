@@ -139,6 +139,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(251,246,238,.94);backdro
 .mini[hidden],.mini-open[hidden]{display:none}
 @media (max-width:560px){.mini{left:14px;right:14px;width:auto;bottom:16px;transition:bottom .3s}body.past-hero .mini{bottom:76px}.mini-open{bottom:16px;left:auto;right:14px;width:46px;height:46px;padding:0;justify-content:center;transition:bottom .3s}.mini-open span{display:none}body.past-hero .mini-open{bottom:78px}}
 .contact{padding:0 0 44px}
+body.has-mini footer{padding-bottom:190px}
 .contact h2{font-size:clamp(26px,4vw,34px);margin-bottom:14px}
 .c-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
 .c-item{display:flex;align-items:center;gap:14px;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;text-decoration:none;color:var(--navy)}
@@ -500,8 +501,14 @@ TOURS.forEach(t => {
 
 /* mini player Spotify */
 (function(){const m=document.getElementById("mini"),f=document.getElementById("spf"),x=document.getElementById("miniX"),o=document.getElementById("miniOpen");
-  o.addEventListener("click",()=>{if(!f.src)f.src=f.dataset.src;m.hidden=false;o.hidden=true;});
-  x.addEventListener("click",()=>{m.hidden=true;o.hidden=false;});})();
+  let closedByUser=false;
+  const open=()=>{if(!f.src)f.src=f.dataset.src;m.hidden=false;o.hidden=true;document.body.classList.add("has-mini");};
+  o.addEventListener("click",open);
+  x.addEventListener("click",()=>{m.hidden=true;o.hidden=false;closedByUser=true;document.body.classList.remove("has-mini");});
+  /* arrivati ai contatti, a fine pagina, il player si apre da solo (senza far partire la musica) */
+  const c=document.getElementById("contatti");
+  if(c&&"IntersectionObserver" in window){const io=new IntersectionObserver(e=>{if(e[0].isIntersecting&&!closedByUser&&m.hidden){open();io.disconnect();}},{threshold:.35});io.observe(c);}
+})();
 
 /* il pulsante WhatsApp fisso compare dopo l'apertura */
 (function(){const h=document.querySelector(".hero-v"); if(!h||!("IntersectionObserver" in window)){document.body.classList.add("past-hero");return;}
