@@ -69,7 +69,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(251,246,238,.94);backdro
 .hero-logo{width:300px;height:300px;filter:drop-shadow(0 12px 28px rgba(19,41,75,.18))}
 
 /* tour a fisarmonica */
-.hero-v{position:relative;min-height:min(80vh,660px);display:flex;align-items:flex-start;overflow:hidden;color:#fff;background:#13294B}
+.hero-v{position:relative;min-height:min(70vh,600px);display:flex;align-items:flex-start;overflow:hidden;color:#fff;background:#13294B}
 .hero-v video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity 1.4s ease}
 .shade{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(19,41,75,.82) 0%,rgba(19,41,75,.45) 38%,rgba(19,41,75,0) 68%)}
 .hv-in{position:relative;width:100%;padding-top:32px;padding-bottom:28px}
@@ -77,12 +77,13 @@ header{position:sticky;top:0;z-index:20;background:rgba(251,246,238,.94);backdro
 .hero-v h1 em{color:#F6B98C}
 .hero-v p{margin:14px 0 0;max-width:560px;font-size:clamp(15px,2vw,18px);color:#E8EEF6}
 .hero-v .chip{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3);color:#fff;backdrop-filter:blur(6px)}
+.chip-rv{text-decoration:none;font-weight:700}
 .hv-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .hv-cta .btn{min-height:42px;padding:9px 18px;font-size:14px}
 .btn-glass{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.55)}
 .btn-glass:hover{background:rgba(255,255,255,.22)}
 .tours{padding:28px 0 40px}
-@media (max-width:560px){.hero-v{min-height:78vh}.hero-v h1{font-size:34px}.hero-v .chip{font-size:12.5px;padding:5px 10px}.hero-v p{display:none}}
+@media (max-width:560px){.hero-v{min-height:60vh}.hero-v h1{font-size:34px}.hero-v .chip{font-size:12.5px;padding:5px 10px}.hero-v p{font-size:15px;margin-top:10px}.hv-in{padding-top:26px;padding-bottom:22px}}
 @media (prefers-reduced-motion:reduce){.hero-v video{display:none}.hero-v{background:#13294B url(piazza-poster-desktop.jpg) center/cover}}
 .tours{padding:18px 0 40px}
 .label{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--terra);margin:0 0 12px}
@@ -136,7 +137,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(251,246,238,.94);backdro
 .mini-x{position:absolute;top:-12px;right:-8px;width:30px;height:30px;border-radius:50%;border:2px solid #fff;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
 .mini-open{position:fixed;left:16px;bottom:16px;z-index:45;display:flex;align-items:center;gap:8px;border:0;border-radius:999px;background:var(--navy);color:#fff;font:inherit;font-weight:700;font-size:14px;padding:11px 16px;cursor:pointer;box-shadow:0 8px 22px rgba(19,41,75,.3)}
 .mini[hidden],.mini-open[hidden]{display:none}
-@media (max-width:560px){.mini{left:14px;right:14px;width:auto;bottom:76px}.mini-open{bottom:76px;left:14px;padding:10px 14px;font-size:13px}}
+@media (max-width:560px){.mini{left:14px;right:14px;width:auto;bottom:16px;transition:bottom .3s}body.past-hero .mini{bottom:76px}.mini-open{bottom:16px;left:auto;right:14px;width:46px;height:46px;padding:0;justify-content:center;transition:bottom .3s}.mini-open span{display:none}body.past-hero .mini-open{bottom:78px}}
 .contact{padding:0 0 44px}
 .contact h2{font-size:clamp(26px,4vw,34px);margin-bottom:14px}
 .c-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
@@ -209,7 +210,8 @@ footer{padding:18px 0 96px;border-top:1px solid var(--line)}
   .tour-head{min-height:80px;padding:10px 12px 10px 10px;gap:12px}
   .thumb{flex-basis:60px;width:60px;height:56px}
   .tt h3{font-size:23px}
-  .fab{display:flex;position:fixed;left:14px;right:14px;bottom:14px;z-index:30;box-shadow:0 8px 24px rgba(19,41,75,.28)}
+  .fab{display:flex;position:fixed;left:14px;right:14px;bottom:14px;z-index:30;box-shadow:0 8px 24px rgba(19,41,75,.28);transform:translateY(140%);transition:transform .3s ease}
+  body.past-hero .fab{transform:none}
   footer{padding-bottom:90px}
 }
 </style>
@@ -244,10 +246,10 @@ footer{padding:18px 0 96px;border-top:1px solid var(--line)}
     <div class="shade"></div>
     <div class="wrap hv-in">
       <h1>Lisbona,<br>a piedi,<br><em>raccontata in italiano.</em></h1>
-      <p>Quattro tour tra i luoghi più belli di Lisbona e Sintra: storie, curiosità e soste autentiche, in circa due ore e mezza.</p>
+      <p>Tour a piedi a Lisbona e Sintra, solo in italiano, con una guida che vive qui da oltre 10 anni.</p>
       <div class="chips">
         <span class="chip"><i></i>Con Matteo, guida italiana</span>
-        <span class="chip"><i></i>4 tour</span>
+        <a class="chip chip-rv" href="#recensioni"><svg width="13" height="13" viewBox="0 0 24 24" fill="#F2B632" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2l-5.9 3.3 1.4-6.6-5-4.5 6.6-.7z"/></svg>5,0 · 45 recensioni Google</a>
         <span class="chip"><i></i>2h 30m</span>
       </div>
       <div class="hv-cta">
@@ -500,6 +502,10 @@ TOURS.forEach(t => {
 (function(){const m=document.getElementById("mini"),f=document.getElementById("spf"),x=document.getElementById("miniX"),o=document.getElementById("miniOpen");
   o.addEventListener("click",()=>{if(!f.src)f.src=f.dataset.src;m.hidden=false;o.hidden=true;});
   x.addEventListener("click",()=>{m.hidden=true;o.hidden=false;});})();
+
+/* il pulsante WhatsApp fisso compare dopo l'apertura */
+(function(){const h=document.querySelector(".hero-v"); if(!h||!("IntersectionObserver" in window)){document.body.classList.add("past-hero");return;}
+  new IntersectionObserver(e=>document.body.classList.toggle("past-hero",!e[0].isIntersecting),{rootMargin:"-60px 0px 0px 0px"}).observe(h);})();
 </script>
 </body>
 </html>
