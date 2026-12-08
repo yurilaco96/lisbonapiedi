@@ -124,6 +124,14 @@ header{position:sticky;top:0;z-index:20;background:rgba(251,246,238,.94);backdro
 .menu a{padding:12px 14px;border-radius:10px;text-decoration:none;color:var(--navy);font-weight:600;font-size:15px}
 .menu a:hover{background:var(--bg)}
 .menu small{display:block;font-weight:500;font-size:12px;color:var(--muted)}
+.contact{padding:0 0 44px}
+.contact h2{font-size:clamp(26px,4vw,34px);margin-bottom:14px}
+.c-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.c-item{display:flex;align-items:center;gap:14px;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;text-decoration:none;color:var(--navy)}
+.c-item:hover{border-color:var(--blue)}
+.c-ico{flex:0 0 42px;width:42px;height:42px;border-radius:50%;background:var(--sky);color:var(--blue);display:flex;align-items:center;justify-content:center}
+.c-item small{display:block;font-size:12.5px;color:var(--muted);font-weight:600}
+.c-item b{font-size:16px;word-break:break-all}
 .about{padding:0 0 40px}
 .about-card{display:flex;gap:18px;align-items:flex-start;background:var(--sky);border-radius:20px;padding:20px}
 .avatar{flex:0 0 104px;width:104px;height:104px;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 6px 18px rgba(19,41,75,.18)}
@@ -171,6 +179,7 @@ footer{padding:18px 0 96px;border-top:1px solid var(--line)}
         <a href="#tour">I tour</a>
         <a href="#chi-sono">Chi sono</a>
         <a href="/consigli/">I miei consigli <small>con parola chiave</small></a>
+        <a href="#contatti">Contatti</a>
       </nav>
     </div>
   </div>
@@ -212,6 +221,16 @@ footer{padding:18px 0 96px;border-top:1px solid var(--line)}
           <p>Italiano di origine, lisboeta per scelta. Da oltre 10 anni racconto Lisbona attraverso le sue storie, i suoi vicoli e i suoi sapori.</p>
           <p class="welcome">Benvenuti nella mia città!</p>
         </div>
+      </div>
+    </div>
+  </section>
+  <section class="contact" id="contatti">
+    <div class="wrap">
+      <p class="label">Contatti</p>
+      <h2>Scrivimi, ti rispondo volentieri</h2>
+      <div class="c-grid">
+        <a class="c-item wa" href="#"><span class="c-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg></span><span><small>WhatsApp e telefono</small><b>+351 912 655 852</b></span></a>
+        <a class="c-item" href="mailto:lisbonapiedi@gmail.com"><span class="c-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span><small>E-mail</small><b>lisbonapiedi@gmail.com</b></span></a>
       </div>
     </div>
   </section>
