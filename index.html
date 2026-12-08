@@ -205,7 +205,7 @@ footer{padding:18px 0 96px;border-top:1px solid var(--line)}
 @media (max-width:560px){
   .hero{padding:20px 0 10px}
   .hero p{display:none}
-  .nav .btn{display:none}
+  .nav .btn{min-height:40px;padding:8px 16px;font-size:14px}
   .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
   .facts .fact:first-child{grid-column:1 / -1}
   .tour-head{min-height:80px;padding:10px 12px 10px 10px;gap:12px}
@@ -215,6 +215,11 @@ footer{padding:18px 0 96px;border-top:1px solid var(--line)}
   body.past-hero .fab{transform:none}
   footer{padding-bottom:90px}
 }
+.nav-cta .sm{display:none}
+@media (max-width:560px){.nav-cta .lg{display:none}.nav-cta .sm{display:inline}}
+/* prenotazione sempre in alto nel menu: niente barra fissa in basso */
+.fab{display:none!important}
+body.past-hero .mini,body.past-hero .mini-open{bottom:16px!important}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LocalBusiness", "@id": "https://lisbonapiedi.com/#business", "name": "Lisbonapiedi", "description": "Tour a piedi a Lisbona e Sintra in lingua italiana con Matteo, guida italiana.", "url": "https://lisbonapiedi.com/", "logo": "https://lisbonapiedi.com/logo.png", "image": "https://lisbonapiedi.com/piazza-poster-desktop.jpg", "telephone": "+351912655852", "email": "lisbonapiedi@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Lisboa", "addressCountry": "PT"}, "areaServed": [{"@type": "City", "name": "Lisboa"}, {"@type": "City", "name": "Sintra"}], "knowsLanguage": "it", "founder": {"@type": "Person", "name": "Matteo", "jobTitle": "Guida turistica", "knowsLanguage": ["it", "pt"]}, "sameAs": ["https://www.instagram.com/lisbonapiedi/"]}, {"@type": "TouristTrip", "name": "Tour a piedi in italiano: Centro (Baixa e Chiado)", "description": "Tour a piedi in italiano del centro di Lisbona: Rossio, Chiado, Elevador de Santa Justa, Convento do Carmo e Praça do Comércio.", "touristType": "Turisti di lingua italiana", "provider": {"@id": "https://lisbonapiedi.com/#business"}, "itinerary": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "TouristAttraction", "name": "Praça dos Restauradores"}}, {"@type": "ListItem", "position": 2, "item": {"@type": "TouristAttraction", "name": "Piazza Rossio"}}, {"@type": "ListItem", "position": 3, "item": {"@type": "TouristAttraction", "name": "Elevador de Santa Justa"}}, {"@type": "ListItem", "position": 4, "item": {"@type": "TouristAttraction", "name": "Convento do Carmo"}}, {"@type": "ListItem", "position": 5, "item": {"@type": "TouristAttraction", "name": "Largo do Chiado"}}, {"@type": "ListItem", "position": 6, "item": {"@type": "TouristAttraction", "name": "Libreria Bertrand"}}, {"@type": "ListItem", "position": 7, "item": {"@type": "TouristAttraction", "name": "Praça do Comércio"}}]}}, {"@type": "TouristTrip", "name": "Tour a piedi in italiano: Alfama (Il quartiere storico)", "description": "Tour a piedi in italiano di Alfama: Sé, Sant'Antonio, azulejos, storia del Fado e i belvedere di Portas do Sol e Santa Luzia.", "touristType": "Turisti di lingua italiana", "provider": {"@id": "https://lisbonapiedi.com/#business"}, "itinerary": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "TouristAttraction", "name": "Fondazione José Saramago"}}, {"@type": "ListItem", "position": 2, "item": {"@type": "TouristAttraction", "name": "Chiesa di Sant'Antonio"}}, {"@type": "ListItem", "position": 3, "item": {"@type": "TouristAttraction", "name": "Cattedrale da Sé"}}, {"@type": "ListItem", "position": 4, "item": {"@type": "TouristAttraction", "name": "Largo das Portas do Sol"}}, {"@type": "ListItem", "position": 5, "item": {"@type": "TouristAttraction", "name": "Miradouro de Santa Luzia"}}]}}, {"@type": "TouristTrip", "name": "Tour a piedi in italiano: Belém (Il quartiere delle scoperte)", "description": "Tour a piedi in italiano di Belém: Mosteiro dos Jerónimos, Pastéis de Belém, Padrão dos Descobrimentos e Torre di Belém.", "touristType": "Turisti di lingua italiana", "provider": {"@id": "https://lisbonapiedi.com/#business"}, "itinerary": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "TouristAttraction", "name": "Jardim de Albuquerque"}}, {"@type": "ListItem", "position": 2, "item": {"@type": "TouristAttraction", "name": "Pastéis de Belém"}}, {"@type": "ListItem", "position": 3, "item": {"@type": "TouristAttraction", "name": "Mosteiro dos Jerónimos"}}, {"@type": "ListItem", "position": 4, "item": {"@type": "TouristAttraction", "name": "Padrão dos Descobrimentos"}}, {"@type": "ListItem", "position": 5, "item": {"@type": "TouristAttraction", "name": "Torre di Belém"}}]}}, {"@type": "TouristTrip", "name": "Tour a piedi in italiano: Sintra (Magia e palazzi)", "description": "Tour a piedi in italiano del centro storico di Sintra: Palácio Nacional, Quinta da Regaleira e Palácio de Seteais.", "touristType": "Turisti di lingua italiana", "provider": {"@id": "https://lisbonapiedi.com/#business"}, "itinerary": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "TouristAttraction", "name": "Parque da Liberdade"}}, {"@type": "ListItem", "position": 2, "item": {"@type": "TouristAttraction", "name": "Palácio Nacional di Sintra"}}, {"@type": "ListItem", "position": 3, "item": {"@type": "TouristAttraction", "name": "Piriquita"}}, {"@type": "ListItem", "position": 4, "item": {"@type": "TouristAttraction", "name": "Quinta da Regaleira"}}, {"@type": "ListItem", "position": 5, "item": {"@type": "TouristAttraction", "name": "Palácio de Seteais"}}]}}]}</script>
 </head>
@@ -226,7 +231,7 @@ footer{padding:18px 0 96px;border-top:1px solid var(--line)}
       <span>Lisbon<span class="a">a</span>piedi</span>
     </a>
     <div class="nav-r">
-      <a class="btn btn-terra wa" href="#">Prenota su WhatsApp</a>
+      <a class="btn btn-terra wa nav-cta" href="#"><span class="lg">Prenota su WhatsApp</span><span class="sm">Prenota</span></a>
       <button class="menu-btn" id="menuBtn" type="button" aria-label="Apri il menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
       <nav class="menu" id="menu" aria-label="Menu" hidden>
         <a href="#tour">I tour</a>
@@ -252,9 +257,6 @@ footer{padding:18px 0 96px;border-top:1px solid var(--line)}
         <span class="chip"><i></i>Con Matteo, guida italiana</span>
         <a class="chip chip-rv" href="#recensioni"><svg width="13" height="13" viewBox="0 0 24 24" fill="#F2B632" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2l-5.9 3.3 1.4-6.6-5-4.5 6.6-.7z"/></svg>5,0 · 45 recensioni Google</a>
         <span class="chip"><i></i>2h 30m</span>
-      </div>
-      <div class="hv-cta">
-        <a class="btn btn-terra wa" href="#">Prenota ora</a>
       </div>
     </div>
   </section>
