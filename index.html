@@ -98,6 +98,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(251,246,238,.94);backdro
 .fact{background:var(--bg);border-radius:12px;padding:10px 12px}
 .fact span{display:block;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
 .fact b{font-size:14.5px}
+.price{margin:-4px 0 14px;font-size:14px;color:var(--muted);background:var(--bg);border-left:3px solid var(--terra);padding:8px 12px;border-radius:0 10px 10px 0}
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
 .actions .btn{flex:1 1 200px}
 .cols{display:grid;grid-template-columns:1.6fr 1fr;gap:24px}
@@ -312,6 +313,7 @@ TOURS.forEach(t => {
         '<div class="fact"><span>Durata</span><b>' + esc(t.dur) + '</b></div>' +
         '<div class="fact"><span>Tappe</span><b>' + t.stops.length + '</b></div>' +
       '</div>' +
+      '<p class="price">Per info sui prezzi scrivimi su WhatsApp: ti rispondo subito con tutti i dettagli.</p>' +
       '<div class="actions">' +
         '<a class="btn btn-terra" target="_blank" rel="noopener" href="' + wa(msg(t.name)) + '">' + waIco + 'Prenota ' + esc(t.name) + '</a>' +
         '<a class="btn btn-line" target="_blank" rel="noopener" href="' + t.meet + '">' + pin + 'Punto d\'incontro</a>' +
@@ -319,7 +321,7 @@ TOURS.forEach(t => {
       '<div class="cols">' +
         '<div><h4>Le tappe</h4><ol class="steps">' + t.stops.map(s => '<li><div><b>' + esc(s[0]) + '</b><p>' + esc(s[1]) + '</p></div></li>').join("") + '</ol></div>' +
         '<div class="howto"><h4>Come prenotare</h4><ol>' +
-          '<li>Scrivimi su WhatsApp con tour, giorno e orario.</li>' +
+          '<li>Scrivimi su WhatsApp con tour, giorno e orario (anche per info sui prezzi).</li>' +
           '<li>Indica e-mail, numero di partecipanti ed età degli eventuali minori.</li>' +
           '<li>Ricevi l\'e-mail di conferma della prenotazione.</li>' +
         '</ol><small>Il pulsante "Prenota" apre WhatsApp con il messaggio già pronto.</small></div>' +
